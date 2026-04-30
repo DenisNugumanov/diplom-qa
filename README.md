@@ -1,5 +1,4 @@
 # Дипломная работа профессии «Инженер по тестированию»
-<hr style="border: none; height: 2px; background-color: green; margin: 20px 0;">
 
 ## Описание
 Дипломный проект — автоматизация тестирования комплексного сервиса, взаимодействующего с СУБД и API платёжной системы.
@@ -14,15 +13,15 @@
 - **Git** (для клонирования репозитория)
 
 ## Тестовая документация
-1. [План тестирования]()
-2. [Отчёт об итогах тестов]()
-3. [Отчёт по итогам тестов]()
+1. [План тестирования](https://github.com/DenisNugumanov/diplom-qa/blob/main/Plan.md)
+2. [Отчёт об итогах тестов](https://github.com/DenisNugumanov/diplom-qa/blob/main/Report.md)
+3. [Отчёт по итогам тестов](https://github.com/DenisNugumanov/diplom-qa/blob/main/Summary.md)
 
 ## Запуск приложения
 ### Подготовка окружения
 1. Установить и запустить PyCharm (IDE)
 2. Установить и запустить Docker Desktop
-3. Скопировать **[репозиторий]()** с GitHub
+3. Скопировать **[репозиторий](https://github.com/DenisNugumanov/diplom-qa)** с GitHub
 
 
 ## Запуск тестового окружения
