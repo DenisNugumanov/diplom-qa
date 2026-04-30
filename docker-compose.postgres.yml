@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: aqa-db-postgres
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  gate-simulator:
+    build: ./gate-simulator
+    container_name: aqa-gate-simulator
+    ports:
+      - "9999:9999"
+
+  aqa-shop:
+    image: eclipse-temurin:11-jre
+    container_name: aqa-shop-postgres
+    working_dir: /app
+    volumes:
+      - ./aqa-shop.jar:/app/aqa-shop.jar
+      - ./application.postgres.properties:/app/application.properties
+    ports:
+      - "8080:8080"
+    command: ["java", "-jar", "-Dspring.config.location=/app/application.properties", "/app/aqa-shop.jar"]
+    depends_on:
+      db:
+        condition: service_healthy
+      gate-simulator:
+        condition: service_started
+
+volumes:
+  postgres_data:

@@ -1,0 +1,44 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: aqa-db-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: app
+      MYSQL_USER: app
+      MYSQL_PASSWORD: pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpass"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+
+  gate-simulator:
+    build: ./gate-simulator
+    container_name: aqa-gate-simulator-mysql
+    ports:
+      - "9999:9999"
+
+  aqa-shop:
+    image: eclipse-temurin:11-jre
+    container_name: aqa-shop-mysql
+    working_dir: /app
+    volumes:
+      - ./aqa-shop.jar:/app/aqa-shop.jar
+      - ./application.mysql.properties:/app/application.properties
+    ports:
+      - "8081:8080"
+    command: ["java", "-jar", "-Dspring.config.location=/app/application.properties", "/app/aqa-shop.jar"]
+    depends_on:
+      db:
+        condition: service_healthy
+      gate-simulator:
+        condition: service_started
+
+volumes:
+  mysql_data:
