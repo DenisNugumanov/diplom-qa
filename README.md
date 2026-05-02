@@ -13,9 +13,9 @@
 - **Git** (для клонирования репозитория)
 
 ## Тестовая документация
-1. [План тестирования]([https://github.com/DenisNugumanov/diplom-qa/blob/main/Plan.md](https://github.com/DenisNugumanov/diplom-qa/blob/main/documents/Plan.md))
-2. [Отчёт об итогах тестов]([https://github.com/DenisNugumanov/diplom-qa/blob/main/Report.md](https://github.com/DenisNugumanov/diplom-qa/blob/main/documents/Report.md))
-3. [Отчёт по итогам тестов]([https://github.com/DenisNugumanov/diplom-qa/blob/main/Summary.md](https://github.com/DenisNugumanov/diplom-qa/blob/main/documents/Summary.md))
+1. [План тестирования](https://github.com/DenisNugumanov/diplom-qa/blob/main/documents/Plan.md)
+2. [Отчёт об итогах тестов](https://github.com/DenisNugumanov/diplom-qa/blob/main/documents/Report.md)
+3. [Отчёт по итогам тестов](https://github.com/DenisNugumanov/diplom-qa/blob/main/documents/Summary.md)
 
 ## Запуск приложения
 ### Подготовка окружения
