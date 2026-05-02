@@ -1,19 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="41a40459-9115-48b8-ae43-86dc0180e3a1" name="Changes" comment="Initial commit">
-      <change afterPath="$PROJECT_DIR$/data/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Plan.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Report.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Summary.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/debug_test.py" beforeDir="false" afterPath="$PROJECT_DIR$/debug_test.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pages/base_page.py" beforeDir="false" afterPath="$PROJECT_DIR$/pages/base_page.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test_data.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_api.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_api.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_db.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_db.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_ui_negative.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_ui_negative.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_ui_positive.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_ui_positive.py" afterDir="false" />
+    <list default="true" id="41a40459-9115-48b8-ae43-86dc0180e3a1" name="Changes" comment="Исправление замечаний: убрал sleep, добавил logging, перенёс файлы в data и documents">
+      <change afterPath="$PROJECT_DIR$/data/test_data.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/documents/Plan.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/documents/Report.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/documents/Summary.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -129,7 +121,15 @@
       <option name="project" value="LOCAL" />
       <updated>1777575090178</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Исправление замечаний: убрал sleep, добавил logging, перенёс файлы в data и documents">
+      <option name="closed" value="true" />
+      <created>1777726586346</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1777726586346</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -145,6 +145,7 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Initial commit" />
-    <option name="LAST_COMMIT_MESSAGE" value="Initial commit" />
+    <MESSAGE value="Исправление замечаний: убрал sleep, добавил logging, перенёс файлы в data и documents" />
+    <option name="LAST_COMMIT_MESSAGE" value="Исправление замечаний: убрал sleep, добавил logging, перенёс файлы в data и documents" />
   </component>
 </project>
