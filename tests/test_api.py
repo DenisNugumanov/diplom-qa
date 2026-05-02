@@ -1,7 +1,7 @@
 import allure
 import pytest
 import requests
-from test_data import TestData
+from data.test_data import TestData
 
 
 @allure.feature("API тесты")

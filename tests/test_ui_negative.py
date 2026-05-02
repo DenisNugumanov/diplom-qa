@@ -1,7 +1,7 @@
 import allure
 import pytest
 from pages.payment_page import PaymentPage
-from test_data import TestData
+from data.test_data import TestData
 
 
 @allure.feature("Негативные UI тесты")

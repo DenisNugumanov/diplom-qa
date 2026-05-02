@@ -1,8 +1,10 @@
 import allure
-import time
+import logging
 from selenium.common import TimeoutException
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+
+logger = logging.getLogger(__name__)
 
 
 class BasePage:
@@ -13,33 +15,32 @@ class BasePage:
         self.url = url
 
     def open(self):
-        """Открыть страницу"""
+        """Открыть страницу и дождаться загрузки"""
         if self.url:
             with allure.step(f"Открыть страницу {self.url}"):
                 self.driver.get(self.url)
-                time.sleep(5)  # Ждём полной загрузки страницы
+                logger.info(f"Страница {self.url} загружена")
         return self
 
     def find_element(self, locator, timeout=10):
-        """Найти элемент с ожиданием"""
+        """Найти элемент с явным ожиданием"""
         return WebDriverWait(self.driver, timeout).until(
             EC.presence_of_element_located(locator)
         )
 
     def find_elements(self, locator, timeout=10):
-        """Найти все элементы с ожиданием"""
+        """Найти все элементы с явным ожиданием"""
         return WebDriverWait(self.driver, timeout).until(
             EC.presence_of_all_elements_located(locator)
         )
 
     def click(self, locator, timeout=15):
-        """Кликнуть по элементу"""
+        """Кликнуть по кликабельному элементу"""
         with allure.step(f"Клик по элементу {locator}"):
             element = WebDriverWait(self.driver, timeout).until(
                 EC.element_to_be_clickable(locator)
             )
             element.click()
-            time.sleep(2)  # Пауза после клика
 
     def send_keys(self, locator, text, timeout=10):
         """Ввести текст в поле"""
@@ -54,7 +55,7 @@ class BasePage:
         return element.text
 
     def is_element_present(self, locator, timeout=5):
-        """Проверить наличие элемента"""
+        """Проверить наличие элемента на странице"""
         try:
             WebDriverWait(self.driver, timeout).until(
                 EC.presence_of_element_located(locator)
@@ -64,7 +65,7 @@ class BasePage:
             return False
 
     def wait_for_notification(self, timeout=15):
-        """Ожидание уведомления об успехе/ошибке"""
+        """Ожидание уведомления об успехе или ошибке"""
         success_locator = ("css selector", ".notification_status_ok")
         error_locator = ("css selector", ".notification_status_error")
 
@@ -81,4 +82,5 @@ class BasePage:
                 return error_elements[0]
             return None
         except TimeoutException:
+            logger.warning("Уведомление не появилось за отведённое время")
             return None
